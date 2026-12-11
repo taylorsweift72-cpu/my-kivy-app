@@ -13,20 +13,15 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    # ۱. این مرحله به صورت دستی تصویر داکر را دریافت می‌کند تا از خطاهای اکشن جلوگیری شود
-    - name: Pull Buildozer Docker Image
-      run: docker pull kivy/buildozer:latest
-
-    # ۲. اجرای مستقیم Buildozer با استفاده از تصویر رسمی
     - name: Build APK with Buildozer
       run: |
+        # کشیدن ایمیج رسمی و اجرای دستور صحیح (بدون تکرار کلمه buildozer)
         docker run --rm \
           -v "${{ github.workspace }}":/home/user/hostcwd \
           -v "$HOME/.buildozer":/home/user/.buildozer \
           kivy/buildozer:latest \
-          buildozer android debug
+          android debug
 
-    # ۳. آپلود فایل APK
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
