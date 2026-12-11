@@ -7,23 +7,26 @@ on:
 
 jobs:
   build:
-    # ۱. استفاده از اوبونتو ۲۲.۰۴ برای جلوگیری از خطای PPA
     runs-on: ubuntu-22.04
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    # ۲. استفاده از اکشن رسمی که خودش Docker و پیش‌نیازها را مدیریت می‌کند
-    - name: Build with Buildozer
-      uses: ArtemSBulgakov/buildozer-action@v1
-      id: buildozer
-      with:
-        # ۳. مسیر پروژه. اگر buildozer.spec در ریشه است، همین '.' را دست نزنید
-        workdir: .
-        buildozer_version: stable
+    # ۱. این مرحله به صورت دستی تصویر داکر را دریافت می‌کند تا از خطاهای اکشن جلوگیری شود
+    - name: Pull Buildozer Docker Image
+      run: docker pull kivy/buildozer:latest
 
-    # ۴. آپلود فایل APK ساخته شده
+    # ۲. اجرای مستقیم Buildozer با استفاده از تصویر رسمی
+    - name: Build APK with Buildozer
+      run: |
+        docker run --rm \
+          -v "${{ github.workspace }}":/home/user/hostcwd \
+          -v "$HOME/.buildozer":/home/user/.buildozer \
+          kivy/buildozer:latest \
+          buildozer android debug
+
+    # ۳. آپلود فایل APK
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
