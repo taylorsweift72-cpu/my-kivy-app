@@ -50,3 +50,5 @@ jobs:
       with:
         name: kivy-apk
         path: bin/*.apk
+- name: Accept Android Licenses
+  run: yes | sdkmanager --licenses
