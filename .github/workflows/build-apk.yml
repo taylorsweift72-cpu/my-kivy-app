@@ -7,16 +7,25 @@ on:
 
 jobs:
   build:
-    # 👈 تغییر کلیدی: استفاده از اوبونتو ۲۲.۰۴ به جای آخرین نسخه
+    # ۱. استفاده از اوبونتو ۲۲.۰۴ برای جلوگیری از خطای PPA
     runs-on: ubuntu-22.04
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    # ۲. استفاده از اکشن رسمی که خودش Docker و پیش‌نیازها را مدیریت می‌کند
     - name: Build with Buildozer
       uses: ArtemSBulgakov/buildozer-action@v1
       id: buildozer
       with:
+        # ۳. مسیر پروژه. اگر buildozer.spec در ریشه است، همین '.' را دست نزنید
         workdir: .
         buildozer_version: stable
+
+    # ۴. آپلود فایل APK ساخته شده
+    - name: Upload APK Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: kivy-apk-file
+        path: bin/*.apk
