@@ -14,3 +14,6 @@ android.minapi = 24
 android.ndk = 25b
 android.accept_sdk_license = True
 android.build_tools_version = 30.0.3
+requirements = python3==3.10.12,kivy==2.3.0,Cython==0.29.33,pyjnius>=1.4.0
+[p4a]
+p4a.branch = develop
