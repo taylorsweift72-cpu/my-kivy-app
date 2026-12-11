@@ -13,7 +13,7 @@ android.minapi = 24
 android.ndk = 25b
 android.ndk_api = 21
 android.accept_sdk_license = True
-android.build_tools_version = 30.0.3
+# android.build_tools_version = 30.0.3
 android.add_libs = libc++_shared.so
 
 # نسخه‌ها را برای اطمینان از سازگاری قفل کرده‌ایم
